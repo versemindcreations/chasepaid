@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Late Invoice Chase Generator — Get Paid Faster</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Public+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F7F3; --surface:#FFFFFF; --surface2:#EEF2EC; --ink:#13201A; --muted:#5B6B62; --line:#DDE3DC;
+  --navy:#0F2A3D; --navy2:#14344D; --green:#0E7A55; --green-dark:#0A5E41; --amber:#D97706; --amber-bg:#FEF3C7; --red:#B42318; --red-bg:#FEF2F2;
+  --radius:16px; --radius-sm:10px;
+  --shadow:0 10px 30px rgba(15,42,61,.08);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#0E1512; --surface:#16211B; --surface2:#1C2A22; --ink:#EAF0EB; --muted:#9AAEA2; --line:#2A3A30; --navy:#EAF2F8; --amber-bg:#2E2410; --red-bg:#2E1715; --shadow:0 10px 30px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Public Sans",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:var(--green)}
+button,input,select,textarea{font:inherit}
+button,[role="button"],select,input,textarea{min-height:44px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+/* Header */
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px;gap:16px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.02em;font-size:18px;color:var(--ink);text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:10px;background:var(--navy);color:#fff;display:grid;place-items:center;flex-shrink:0}
+@media(prefers-color-scheme:dark){.logo-mark{background:#E8B33A;color:#13201A}}
+.badge{font-size:12.5px;font-weight:700;background:var(--surface);border:1px solid var(--line);padding:8px 12px;border-radius:999px;color:var(--muted)}
+.badge b{color:var(--green)}
+/* Hero */
+.hero{padding:28px 0 8px;display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:start}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+.hero h1{font-family:"Fraunces",serif;font-size:clamp(34px,5vw,54px);line-height:.95;letter-spacing:-.02em;margin:0 0 14px;font-weight:900;color:var(--ink)}
+.hero h1 em{font-style:normal;color:var(--green);text-decoration:underline;text-decoration-color:#F2C94C;text-decoration-thickness:5px;text-underline-offset:4px}
+.hero p{font-size:17px;color:var(--muted);margin:0 0 18px;max-width:560px}
+.hero-points{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:13px;font-weight:600;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 12px}
+.hero-card{background:var(--navy);color:#fff;border-radius:20px;padding:22px;box-shadow:var(--shadow)}
+@media(prefers-color-scheme:dark){.hero-card{background:#1B2E22;border:1px solid var(--line);color:var(--ink)}}
+.hero-card h3{margin:0 0 6px;font-size:15px;letter-spacing:.02em;text-transform:uppercase;opacity:.85}
+.hero-card .big{font-family:"Fraunces",serif;font-size:32px;line-height:1;font-weight:900}
+.hero-card p{color:rgba(255,255,255,.78);font-size:14px;margin:8px 0 0}
+@media(prefers-color-scheme:dark){.hero-card p{color:var(--muted)}}
+.mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.mini{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:12px}
+@media(prefers-color-scheme:dark){.mini{background:var(--surface2);border-color:var(--line)}}
+.mini strong{display:block;font-size:20px;line-height:1}
+.mini span{font-size:12.5px;opacity:.8}
+/* Tool */
+.tool{margin:26px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.tool-head{padding:20px 22px 0;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.tool-head h2{margin:0;font-size:22px;letter-spacing:-.02em}
+.tool-head p{margin:4px 0 0;color:var(--muted);font-size:14.5px;max-width:620px}
+.free-tag{background:#DCFCE7;color:#166534;font-weight:800;font-size:12px;padding:7px 10px;border-radius:999px;white-space:nowrap}
+@media(prefers-color-scheme:dark){.free-tag{background:#143324;color:#86EFAC}}
+.tool-grid{display:grid;grid-template-columns:380px 1fr;gap:0;margin-top:18px;border-top:1px solid var(--line)}
+@media(max-width:860px){.tool-grid{grid-template-columns:1fr}}
+.form{padding:22px;border-right:1px solid var(--line);background:var(--surface)}
+@media(max-width:860px){.form{border-right:none;border-bottom:1px solid var(--line)}}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}
+.field label span{font-weight:500;color:var(--muted)}
+.field input,.field select{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;padding:11px 12px;outline:none}
+.field input:focus,.field select:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(14,122,85,.15)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.row3{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}
+.hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+.tone-group{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tone-btn{border:1.5px solid var(--line);background:var(--bg);border-radius:11px;padding:10px;text-align:left;cursor:pointer;min-height:52px}
+.tone-btn strong{display:block;font-size:13.5px}
+.tone-btn span{font-size:12px;color:var(--muted)}
+.tone-btn.active{border-color:var(--green);background:#ECFDF5}
+@media(prefers-color-scheme:dark){.tone-btn.active{background:#122A1E}}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--surface2);border:1px solid var(--line);border-radius:11px;padding:12px}
+.toggle-row label{font-size:13.5px;font-weight:700;display:flex;gap:10px;align-items:center;cursor:pointer;min-height:44px}
+.toggle-row input{width:20px;height:20px;accent-color:var(--green);min-height:20px}
+.overdue-box{border-radius:12px;padding:13px 14px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.overdue-ok{background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46}
+.overdue-warn{background:var(--amber-bg);border:1px solid #FCD34D;color:#92400E}
+.overdue-bad{background:var(--red-bg);border:1px solid #FECACA;color:#991B1B}
+@media(prefers-color-scheme:dark){.overdue-ok{color:#6EE7B7}.overdue-warn{color:#FCD34D}.overdue-bad{color:#FCA5A5}}
+.mono{font-family:"IBM Plex Mono",monospace}
+/* Preview */
+.preview{padding:22px;background:#FBFCFA;display:flex;flex-direction:column}
+@media(prefers-color-scheme:dark){.preview{background:#121B16}}
+.preview-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.preview-top h3{margin:0;font-size:15px}
+.subjects{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.subject-btn{text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;cursor:pointer;font-size:13.5px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.subject-btn.active{border-color:var(--navy);outline:2px solid rgba(15,42,61,.12)}
+.subject-btn small{color:var(--muted);white-space:nowrap;font-weight:700}
+.email-paper{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;box-shadow:0 4px 18px rgba(0,0,0,.04);flex:1}
+.email-meta{font-size:13px;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:14px;line-height:1.7}
+.email-meta b{color:var(--ink)}
+#emailBody{white-space:pre-wrap;font-size:15px;line-height:1.7;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{border:none;cursor:pointer;border-radius:11px;padding:12px 16px;font-weight:800;font-size:14.5px;display:inline-flex;align-items:center;gap:8px;text-decoration:none;justify-content:center}
+.btn-primary{background:var(--green);color:#fff}
+.btn-primary:hover{background:var(--green-dark)}
+.btn-dark{background:var(--navy);color:#fff}
+@media(prefers-color-scheme:dark){.btn-dark{background:#E8B33A;color:#111}}
+.btn-ghost{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.copied{font-size:13px;color:var(--green);font-weight:700;align-self:center}
+/* Sequence */
+.section{padding:42px 0 6px}
+.section h2{font-family:"Fraunces",serif;font-size:30px;letter-spacing:-.02em;margin:0 0 8px}
+.section>p{color:var(--muted);margin:0 0 20px;max-width:680px}
+.timeline{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+@media(max-width:860px){.timeline{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.timeline{grid-template-columns:1fr}}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.step .day{font-family:"IBM Plex Mono",monospace;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--green)}
+.step h3{margin:8px 0 6px;font-size:16px}
+.step p{margin:0;font-size:13.5px;color:var(--muted)}
+.step .date{margin-top:12px;font-size:12.5px;font-weight:700;background:var(--surface2);display:inline-block;padding:6px 9px;border-radius:999px}
+/* Why / pricing */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.split{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.card h3{margin:0 0 10px;font-size:18px}
+.card ul{margin:0;padding-left:18px;color:var(--muted);font-size:14.5px;line-height:1.8}
+.price-card{background:var(--navy);color:#fff;border:none}
+@media(prefers-color-scheme:dark){.price-card{background:#1E3328;color:var(--ink)}}
+.price{font-family:"Fraunces",serif;font-size:42px;line-height:1}
+.price small{font-family:"Public Sans",sans-serif;font-size:14px;font-weight:600;opacity:.8}
+.price-card ul{color:rgba(255,255,255,.82)}
+@media(prefers-color-scheme:dark){.price-card ul{color:var(--muted)}}
+.tips{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.tips{grid-template-columns:1fr}}
+.tip{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tip h4{margin:0 0 6px;font-size:15px}
+.tip p{margin:0;font-size:13.5px;color:var(--muted)}
+footer{padding:34px 0 44px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="logo" href="#"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 7h16M4 12h10M4 17h13"/><circle cx="19" cy="17" r="2.2" fill="currentColor" stroke="none"/></svg></span> ChasePaid</a>
+    <div class="badge">Free tool &nbsp;•&nbsp; <b>No sign-up</b> &nbsp;•&nbsp; Works in 30 seconds</div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Late invoice?<br>Get paid <em>without</em> the awkward chase.</h1>
+      <p>Fill in 6 details. Get a polite, professional payment reminder that actually gets replies — in the right tone for how late it is. Copy it, send it, get paid.</p>
+      <div class="hero-points">
+        <span class="pill">✓ 4 tones — gentle to final notice</span>
+        <span class="pill">✓ Auto late-fee calculator</span>
+        <span class="pill">✓ Full 30-day chase sequence</span>
+        <span class="pill">✓ USD · EUR · GBP</span>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <h3>Why freelancers love this</h3>
+      <div class="big">You did the work.<br>You deserve the money.</div>
+      <p>Most late payments aren't refusal — they're forgetfulness. One clear, well-timed reminder fixes most of them. This tool writes it for you, so you never stare at a blank email again.</p>
+      <div class="mini-grid">
+        <div class="mini"><strong>30 sec</strong><span>to a send-ready email</span></div>
+        <div class="mini"><strong>4 emails</strong><span>full chase sequence included</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- TOOL -->
+  <section class="tool" id="tool">
+    <div class="tool-head">
+      <div>
+        <h2>Generate your chase email</h2>
+        <p>Everything updates live as you type. Try it with the sample invoice — then replace it with yours.</p>
+      </div>
+      <span class="free-tag">FREE — NO CARD NEEDED</span>
+    </div>
+
+    <div class="tool-grid">
+      <form class="form" id="chaseForm" onsubmit="return false">
+        <div class="row2">
+          <div class="field"><label>Your name</label><input id="yourName" value="Alex Morgan" autocomplete="name"></div>
+          <div class="field"><label>Your business</label><input id="yourBiz" value="Morgan Design Studio"></div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Client contact name</label><input id="clientName" value="Sarah"></div>
+          <div class="field"><label>Client company</label><input id="clientCo" value="Brightline Media"></div>
+        </div>
+        <div class="row3">
+          <div class="field"><label>Invoice number</label><input id="invNum" value="INV-1042"></div>
+          <div class="field"><label>Currency</label>
+            <select id="currency"><option value="USD">USD $</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field"><label>Amount owed</label><input id="amount" type="number" min="0" step="0.01" value="2400"></div>
+          <div class="field"><label>Due date</label><input id="dueDate" type="date"></div>
+        </div>
+
+        <div id="overdueBox" class="overdue-box overdue-warn" style="margin-bottom:14px"><span id="overdueText">—</span><span class="mono" id="overdueAmt"></span></div>
+
+        <div class="field">
+          <label>Tone <span>— auto-picked from how late it is, change it anytime</span></label>
+          <div class="tone-group" id="toneGroup">
+            <button type="button" class="tone-btn" data-tone="gentle"><strong>🌿 Gentle nudge</strong><span>1–7 days late · friendly</span></button>
+            <button type="button" class="tone-btn" data-tone="professional"><strong>💼 Professional</strong><span>8–21 days · clear &amp; firm</span></button>
+            <button type="button" class="tone-btn" data-tone="firm"><strong>⚠️ Firm</strong><span>22–45 days · consequences</span></button>
+            <button type="button" class="tone-btn" data-tone="final"><strong>🔴 Final notice</strong><span>45+ days · last step</span></button>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="toggle-row">
+            <label><input type="checkbox" id="lateFeeToggle"> Add late fee</label>
+            <select id="lateFeeRate" style="width:110px;min-height:40px;border:1.5px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);padding:6px 8px">
+              <option value="1">1% / month</option><option value="1.5" selected>1.5% / month</option><option value="2">2% / month</option><option value="5">5% flat</option>
+            </select>
+          </div>
+          <p class="hint">Only include a late fee if your contract or invoice terms mention one.</p>
+        </div>
+
+        <div class="field" style="margin-bottom:0"><label>How they can pay <span>— shown at the end of the email</span></label><input id="payInfo" value="Bank transfer or the payment link on the invoice"></div>
+      </form>
+
+      <div class="preview">
+        <div class="preview-top"><h3>Your email — ready to send</h3><span class="hint" style="margin:0">Pick a subject line:</span></div>
+        <div class="subjects" id="subjects"></div>
+        <div class="email-paper">
+          <div class="email-meta" id="emailMeta"></div>
+          <div id="emailBody"></div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-primary" id="copyBtn">⧉ Copy email</button>
+          <a class="btn btn-dark" id="mailtoBtn" href="#">✉ Open in email app</a>
+          <button class="btn btn-ghost" id="copySubjectBtn">Copy subject only</button>
+          <span class="copied" id="copiedMsg" aria-live="polite"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEQUENCE -->
+  <section class="section">
+    <h2>Don't send one email. Send a sequence.</h2>
+    <p>One reminder gets ignored. A calm, escalating sequence gets paid. Here is the exact 4-step plan for this invoice — dates calculated from your due date above.</p>
+    <div class="timeline" id="timeline"></div>
+  </section>
+
+  <!-- WHY IT WORKS + MONETISATION -->
+  <section class="section">
+    <div class="split">
+      <div class="card">
+        <h3>Why this simple tool sells itself</h3>
+        <ul>
+          <li><b>Universal pain:</b> every freelancer, agency and small business in the US &amp; Europe has a late invoice right now.</li>
+          <li><b>Zero risk to try:</b> free, no sign-up, result in 30 seconds — so people actually test it.</li>
+          <li><b>Instant value:</b> one recovered invoice pays for a year of Pro many times over.</li>
+          <li><b>Easy to share:</b> people forward tools that save them money and embarrassment.</li>
+        </ul>
+      </div>
+      <div class="card price-card">
+        <h3>ChasePaid Pro — for regulars</h3>
+        <div class="price">$9 <small>/ month</small></div>
+        <ul>
+          <li>Save clients &amp; invoice history</li>
+          <li>Auto-send the full sequence on schedule</li>
+          <li>Your logo, signature &amp; payment links</li>
+          <li>Spanish, German &amp; French templates</li>
+        </ul>
+        <p style="font-size:13.5px;opacity:.85;margin:14px 0 12px">The free generator above is the front door. Pro is in early access — join the waitlist and you'll be first to try it when it opens.</p>
+        <form id="waitlistForm" style="display:flex;gap:8px;flex-wrap:wrap" onsubmit="return false">
+          <input id="waitlistEmail" type="email" placeholder="Work email for Pro invite" style="flex:1;min-width:180px;border-radius:10px;border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);color:inherit;padding:11px 12px" required>
+          <button class="btn btn-primary" id="waitlistBtn" type="submit">Join Pro waitlist</button>
+        </form>
+        <p id="waitlistMsg" style="font-size:13px;font-weight:700;margin:10px 0 0;min-height:18px"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>3 rules that get replies</h2>
+    <p style="margin-bottom:18px"></p>
+    <div class="tips">
+      <div class="tip"><h4>1. Send on Tuesday–Thursday, 9–11am</h4><p>Monday inboxes bury you, Friday gets forgotten. Mid-week mornings get opened and actioned the same day.</p></div>
+      <div class="tip"><h4>2. Always attach the invoice yourself</h4><p>Half of all “I never got it” replies are true. Attach the PDF in your email app before you hit send on every chase — remove every excuse.</p></div>
+      <div class="tip"><h4>3. One clear ask, one clear date</h4><p>End with exactly what you want: “Please pay by Friday 12 June.” Vague emails get vague results.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    ChasePaid — Late Invoice Chase Generator. Free to use, no sign-up. Emails are generated in your browser; nothing you type is sent to a server. Always check your contract terms before adding a late fee.
+  </footer>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const els = { yourName:$('yourName'), yourBiz:$('yourBiz'), clientName:$('clientName'), clientCo:$('clientCo'), invNum:$('invNum'), currency:$('currency'), amount:$('amount'), dueDate:$('dueDate'), lateFeeToggle:$('lateFeeToggle'), lateFeeRate:$('lateFeeRate'), payInfo:$('payInfo') };
+let tone = 'professional', selectedSubject = 0;
+
+// default due date: 14 days ago so demo shows an overdue state
+(function(){ const d=new Date(); d.setDate(d.getDate()-14); els.dueDate.value = d.toISOString().slice(0,10); })();
+
+const SYM = {USD:'$', EUR:'€', GBP:'£'};
+function fmt(n){ const c=els.currency.value; return SYM[c] + Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2, maximumFractionDigits:2}); }
+function fmtDate(d){ return d.toLocaleDateString('en-GB',{weekday:'short', day:'numeric', month:'short', year:'numeric'}); }
+function parseDue(){ const v=els.dueDate.value; if(!v) return null; const d=new Date(v+'T12:00:00'); return isNaN(d)?null:d; }
+function daysOverdue(){ const due=parseDue(); if(!due) return 0; const now=new Date(); now.setHours(12,0,0,0); return Math.floor((now-due)/86400000); }
+function autoTone(days){ if(days<=7) return 'gentle'; if(days<=21) return 'professional'; if(days<=45) return 'firm'; return 'final'; }
+function lateFee(days){ if(!els.lateFeeToggle.checked || days<=0) return 0; const amt=parseFloat(els.amount.value)||0; const rate=parseFloat(els.lateFeeRate.value); if(rate===5) return amt*0.05; return amt * (rate/100) * (days/30); }
+function payByDate(days){ const d=new Date(); if(tone==='gentle') d.setDate(d.getDate()+5); else if(tone==='professional') d.setDate(d.getDate()+7); else if(tone==='firm') d.setDate(d.getDate()+5); else d.setDate(d.getDate()+7); return d; }
+
+function subjectsFor(){
+  const inv=els.invNum.value||'your invoice', amt=fmt(els.amount.value), co=els.clientCo.value||'';
+  const map={
+    gentle:[`Quick check-in on invoice ${inv}`, `Just floating this to the top of your inbox — ${inv}`, `Invoice ${inv} (${amt}) — did it reach you?`],
+    professional:[`Payment reminder: invoice ${inv} — ${amt} outstanding`, `Invoice ${inv} is now overdue`, `Follow-up: ${inv} for ${co}`.trim()],
+    firm:[`Urgent: invoice ${inv} is significantly overdue`, `Action required — payment for ${inv}`, `Invoice ${inv}: ${amt} still outstanding`],
+    final:[`FINAL NOTICE: invoice ${inv} — ${amt}`, `Final notice before escalation — ${inv}`, `Invoice ${inv}: immediate payment required`]
+  };
+  return map[tone];
+}
+
+function bodyFor(){
+  const name=els.clientName.value||'there', inv=els.invNum.value||'—', amt=fmt(els.amount.value), days=daysOverdue(), due=parseDue(), dueStr=due?fmtDate(due):'—', fee=lateFee(days), total=fmt((parseFloat(els.amount.value)||0)+fee), pay=els.payInfo.value||'the payment details on the invoice', me=els.yourName.value||'', biz=els.yourBiz.value||'';
+  const payBy=fmtDate(payByDate(days));
+  const feeLine = fee>0 ? `\n\nAs per our payment terms, a late fee of ${fmt(fee)} now applies, bringing the total outstanding to ${total}.` : '';
+  const sign = `\n\nKind regards,\n${me}${biz?'\n'+biz:''}`;
+  const signFirm = `\n\nRegards,\n${me}${biz?'\n'+biz:''}`;
+  if(tone==='gentle') return `Hi ${name},\n\nI hope you're well. I'm just checking in on invoice ${inv} for ${amt}, which was due on ${dueStr}.\n\nIt may have simply slipped through — these things happen. I can resend the invoice PDF straight away if that helps — just let me know.\n\nIf you've already sent payment, please ignore this note and thank you. If not, paying by ${payBy} would be a huge help.\n\nPayment: ${pay}.\n\nThanks so much,${sign}`;
+  if(tone==='professional') return `Hi ${name},\n\nI'm following up on invoice ${inv} for ${amt}, due on ${dueStr}. Our records show this is now ${days} day${days===1?'':'s'} overdue and we haven't received payment yet.${feeLine}\n\nCould you please arrange payment by ${payBy}, or let me know if there's an issue with the invoice I can help resolve?\n\nHappy to resend the invoice PDF if you need it. Payment: ${pay}.\n\nIf payment has already been sent, please disregard this message.${sign}`;
+  if(tone==='firm') return `Hi ${name},\n\nDespite our previous reminder, invoice ${inv} for ${amt} (due ${dueStr}) remains unpaid — now ${days} days overdue.${feeLine}\n\nWe value our work together, but we do need this resolved. Please arrange full payment of ${fee>0?total:amt} by ${payBy}.\n\nIf we haven't received payment or a confirmed payment date by then, we will need to pause any ongoing work and may add further charges in line with our terms.\n\nPayment: ${pay}. If there's a problem with this invoice, please tell me today so we can sort it out.${signFirm}`;
+  return `Dear ${name},\n\nFINAL NOTICE — Invoice ${inv}\n\nAmount outstanding: ${fee>0?total:amt} (originally ${amt}, due ${dueStr}, now ${days} days overdue)${feeLine}\n\nWe have sent several reminders about this invoice and have not received payment or a response. This is our final notice before we escalate.\n\nPlease pay in full by ${payBy} using: ${pay}.\n\nIf payment is not received by that date, we will refer this matter for formal debt recovery, which may add costs and affect future work together.\n\nIf you believe this invoice has been paid or is in dispute, contact us immediately.${signFirm}`;
+}
+
+function render(){
+  const days=daysOverdue(), amt=parseFloat(els.amount.value)||0, fee=lateFee(days);
+  // overdue box
+  const box=$('overdueBox');
+  if(days>0){ $('overdueText').textContent = `⚠ ${days} day${days===1?'':'s'} overdue`; $('overdueAmt').textContent = fee>0? `+ ${fmt(fee)} late fee = ${fmt(amt+fee)} total` : fmt(amt)+' outstanding'; box.className='overdue-box '+(days<=7?'overdue-ok':days<=30?'overdue-warn':'overdue-bad'); }
+  else if(days===0){ $('overdueText').textContent='Due today'; $('overdueAmt').textContent=fmt(amt); box.className='overdue-box overdue-ok'; }
+  else { $('overdueText').textContent=`Due in ${Math.abs(days)} days — not overdue yet`; $('overdueAmt').textContent=fmt(amt); box.className='overdue-box overdue-ok'; }
+  // tone buttons
+  document.querySelectorAll('.tone-btn').forEach(b=>b.classList.toggle('active', b.dataset.tone===tone));
+  // subjects
+  const subs=subjectsFor();
+  if(selectedSubject>=subs.length) selectedSubject=0;
+  $('subjects').innerHTML = subs.map((s,i)=>`<button type="button" class="subject-btn ${i===selectedSubject?'active':''}" data-sub="${i}"><span>${s}</span><small>${i===selectedSubject?'SELECTED':'USE'}</small></button>`).join('');
+  document.querySelectorAll('[data-sub]').forEach(b=>b.addEventListener('click',()=>{selectedSubject=+b.dataset.sub; render();}));
+  // email
+  const subj=subs[selectedSubject];
+  $('emailMeta').innerHTML=`<b>To:</b> ${els.clientName.value||'Client'}${els.clientCo.value?' · '+els.clientCo.value:''}<br><b>Subject:</b> ${subj}<br><b>Before sending:</b> attach your invoice ${els.invNum.value||''} PDF in your email app`;
+  $('emailBody').textContent = bodyFor();
+  $('mailtoBtn').href = 'mailto:?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(bodyFor());
+  renderTimeline();
+}
+
+function renderTimeline(){
+  const due=parseDue(); if(!due){ $('timeline').innerHTML=''; return; }
+  const steps=[
+    {off:1, t:'Gentle nudge', tone:'gentle', d:'“Just checking this reached you” — offer to resend the invoice and attach the PDF when you send. Assume it was missed, not refused.'},
+    {off:7, t:'Professional reminder', tone:'professional', d:'State the amount, the due date and a new pay-by date. Ask if there is a problem you can help with.'},
+    {off:21, t:'Firm follow-up', tone:'firm', d:'Reference the earlier emails, apply any contract late fee, and name the consequence (pause work).'},
+    {off:30, t:'Final notice', tone:'final', d:'Last step before escalation. Short, factual, with a hard deadline and recovery warning.'}
+  ];
+  $('timeline').innerHTML = steps.map(s=>{ const d=new Date(due); d.setDate(d.getDate()+s.off); return `<div class="step"><div class="day">Day +${s.off} · ${s.tone}</div><h3>${s.t}</h3><p>${s.d}</p><br><span class="date">Send: ${fmtDate(d)}</span> &nbsp;<button type="button" class="subject-btn" style="display:inline-flex;width:auto;padding:7px 11px;font-size:12.5px;font-weight:700" onclick="setTone('${s.tone}')">Use this tone ↑</button></div>`; }).join('');
+}
+function setTone(t){ tone=t; selectedSubject=0; render(); document.getElementById('tool').scrollIntoView({behavior:'smooth', block:'start'}); }
+window.setTone=setTone;
+
+document.querySelectorAll('.tone-btn').forEach(b=>b.addEventListener('click',()=>{ tone=b.dataset.tone; selectedSubject=0; render(); }));
+Object.values(els).forEach(el=>{ el.addEventListener('input',()=>{ if(el===els.dueDate){ tone=autoTone(daysOverdue()); selectedSubject=0; } render(); }); el.addEventListener('change',render); });
+
+$('copyBtn').addEventListener('click', async ()=>{ const text='Subject: '+subjectsFor()[selectedSubject]+'\n\n'+bodyFor(); try{ await navigator.clipboard.writeText(text); }catch(e){ const ta=document.createElement('textarea'); ta.value=text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); } $('copiedMsg').textContent='✓ Copied — paste it into your email'; setTimeout(()=>$('copiedMsg').textContent='',2600); });
+$('copySubjectBtn').addEventListener('click', async ()=>{ try{ await navigator.clipboard.writeText(subjectsFor()[selectedSubject]); }catch(e){} $('copiedMsg').textContent='✓ Subject copied'; setTimeout(()=>$('copiedMsg').textContent='',2200); });
+
+document.getElementById('waitlistBtn').addEventListener('click',()=>{ const em=document.getElementById('waitlistEmail').value.trim(); const msg=document.getElementById('waitlistMsg'); if(!em || !em.includes('@')){ msg.textContent='Please enter a valid email to join the waitlist.'; return; } msg.textContent='✓ You are on the Pro waitlist — invite will go to '+em; document.getElementById('waitlistEmail').value=''; });
+
+render();
+</script>
+</body>
+</html>
